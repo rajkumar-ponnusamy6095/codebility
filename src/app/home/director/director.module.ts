@@ -7,8 +7,6 @@ import { DirectorComponent } from './director.component';
 import { DirectorRoutingModule } from './director-routing.module';
 import { AddDirectorComponent } from './add-director/add-director.component';
 
-
-
 @NgModule({
   declarations: [DirectorComponent, AddDirectorComponent],
   imports: [
@@ -17,7 +15,7 @@ import { AddDirectorComponent } from './add-director/add-director.component';
     FlexLayoutModule,
     FormsModule,
     ReactiveFormsModule,
-    DirectorRoutingModule
-  ]
+    DirectorRoutingModule,
+  ],
 })
-export class DirectorModule { }
+export class DirectorModule {}

@@ -3,12 +3,11 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DirectorService {
-
   constructor(private http: HttpClient) {}
-  
+
   private getHttpParams(params) {
     let httpParams = new HttpParams();
     for (const key in params) {
@@ -43,7 +42,7 @@ export class DirectorService {
     );
   }
 
-  createDirector(data){
+  createDirector(data) {
     return this.http.post(`/directors`, data).pipe(
       map((res: any) => {
         return res;

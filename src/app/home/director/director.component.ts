@@ -22,15 +22,15 @@ export class PageParams {
 @Component({
   selector: 'app-director',
   templateUrl: './director.component.html',
-  styleUrls: ['./director.component.scss']
+  styleUrls: ['./director.component.scss'],
 })
 export class DirectorComponent implements OnInit {
-
   pageParams: Partial<PageParams> = {
     skip: 0,
     limit: 5,
   };
-  @ViewChild('directorSearchInput', { static: true }) directorSearchInput: ElementRef;
+  @ViewChild('directorSearchInput', { static: true })
+  directorSearchInput: ElementRef;
   directorsList: any[] = [];
   displayedColumns: string[] = ['firstName', 'lastName', 'action'];
   totalLength: number;
@@ -71,7 +71,7 @@ export class DirectorComponent implements OnInit {
 
   onPageChanged(e) {
     console.log('e: ', e);
-    this.pageParams.skip = (e.pageIndex)*e.pageSize;
+    this.pageParams.skip = e.pageIndex * e.pageSize;
     this.pageParams.limit = e.pageSize;
     this.getDirectorsList();
   }
@@ -94,7 +94,7 @@ export class DirectorComponent implements OnInit {
       .open(AddDirectorComponent, {
         data: {
           action: 'EDIT',
-          info: info
+          info: info,
         },
         maxWidth: '800px',
         width: '80vw',
@@ -118,7 +118,7 @@ export class DirectorComponent implements OnInit {
     let dialogRef = this.dialog
       .open(AddDirectorComponent, {
         data: {
-          action: 'ADD'
+          action: 'ADD',
         },
         maxWidth: '800px',
         width: '80vw',
@@ -130,6 +130,4 @@ export class DirectorComponent implements OnInit {
         this.getDirectorsList();
       });
   }
-
-
 }

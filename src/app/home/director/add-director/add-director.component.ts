@@ -5,10 +5,9 @@ import { DirectorService } from '../director.service';
 @Component({
   selector: 'app-add-director',
   templateUrl: './add-director.component.html',
-  styleUrls: ['./add-director.component.scss']
+  styleUrls: ['./add-director.component.scss'],
 })
 export class AddDirectorComponent implements OnInit {
-
   error: string | undefined;
   directorForm!: FormGroup;
   isLoading = false;
@@ -24,16 +23,16 @@ export class AddDirectorComponent implements OnInit {
 
   ngOnInit(): void {
     console.log('row data: ', this.data);
-    if(this.data.action == 'EDIT') {
+    if (this.data.action == 'EDIT') {
       this.getDirectorDetials(this.data.info.id);
-    }  
+    }
   }
 
   getDirectorDetials(id) {
     this.dirService.getDirectorDetails(id).subscribe((res: any) => {
       this.directorForm.patchValue({
         firstName: res.firstName,
-        lastName: res.lastName  
+        lastName: res.lastName,
       });
     });
   }
@@ -41,10 +40,22 @@ export class AddDirectorComponent implements OnInit {
   ngOnDestroy() {}
 
   updateDirector() {
-    if(this.data.action == 'EDIT') {
-    this.dirService
-      .updateDirectorDetails(this.data.info.id, this.directorForm.value)
-      .subscribe(
+    if (this.data.action == 'EDIT') {
+      this.dirService
+        .updateDirectorDetails(this.data.info.id, this.directorForm.value)
+        .subscribe(
+          (res) => {
+            console.log('response received: ', res);
+            this.dialogRef.close();
+          },
+          (error) => {
+            console.log('error received: ', error);
+            this.error = error;
+          }
+        );
+      console.log('form values: ', this.directorForm.value);
+    } else {
+      this.dirService.createDirector(this.directorForm.value).subscribe(
         (res) => {
           console.log('response received: ', res);
           this.dialogRef.close();
@@ -54,29 +65,14 @@ export class AddDirectorComponent implements OnInit {
           this.error = error;
         }
       );
-    console.log('form values: ', this.directorForm.value);
-  } else {
-    this.dirService
-    .createDirector(this.directorForm.value)
-    .subscribe(
-      (res) => {
-        console.log('response received: ', res);
-        this.dialogRef.close();
-      },
-      (error) => {
-        console.log('error received: ', error);
-        this.error = error;
-      }
-    );
-  console.log('form values: ', this.directorForm.value);
+      console.log('form values: ', this.directorForm.value);
+    }
   }
-}
 
   private createForm() {
     this.directorForm = this.formBuilder.group({
       firstName: ['', Validators.required],
-      lastName: ['', Validators.required]     
+      lastName: ['', Validators.required],
     });
   }
-
 }

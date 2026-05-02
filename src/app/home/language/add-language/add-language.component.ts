@@ -6,10 +6,9 @@ import { LanguageService } from '../language.service';
 @Component({
   selector: 'app-add-language',
   templateUrl: './add-language.component.html',
-  styleUrls: ['./add-language.component.scss']
+  styleUrls: ['./add-language.component.scss'],
 })
 export class AddLanguageComponent implements OnInit {
-
   error: string | undefined;
   languageForm!: FormGroup;
   isLoading = false;
@@ -25,15 +24,15 @@ export class AddLanguageComponent implements OnInit {
 
   ngOnInit(): void {
     console.log('row data: ', this.data);
-    if(this.data.action == 'EDIT') {
+    if (this.data.action == 'EDIT') {
       this.getLanguageDetails(this.data.info.id);
-    }  
+    }
   }
 
   getLanguageDetails(id) {
     this.langService.getLanguageDetails(id).subscribe((res: any) => {
       this.languageForm.patchValue({
-        name: res.name       
+        name: res.name,
       });
     });
   }
@@ -41,10 +40,22 @@ export class AddLanguageComponent implements OnInit {
   ngOnDestroy() {}
 
   updateLanguage() {
-    if(this.data.action == 'EDIT') {
-    this.langService
-      .updateLanguageDetails(this.data.info.id, this.languageForm.value)
-      .subscribe(
+    if (this.data.action == 'EDIT') {
+      this.langService
+        .updateLanguageDetails(this.data.info.id, this.languageForm.value)
+        .subscribe(
+          (res) => {
+            console.log('response received: ', res);
+            this.dialogRef.close();
+          },
+          (error) => {
+            console.log('error received: ', error);
+            this.error = error;
+          }
+        );
+      console.log('form values: ', this.languageForm.value);
+    } else {
+      this.langService.createLanguage(this.languageForm.value).subscribe(
         (res) => {
           console.log('response received: ', res);
           this.dialogRef.close();
@@ -54,28 +65,13 @@ export class AddLanguageComponent implements OnInit {
           this.error = error;
         }
       );
-    console.log('form values: ', this.languageForm.value);
-  } else {
-    this.langService
-    .createLanguage(this.languageForm.value)
-    .subscribe(
-      (res) => {
-        console.log('response received: ', res);
-        this.dialogRef.close();
-      },
-      (error) => {
-        console.log('error received: ', error);
-        this.error = error;
-      }
-    );
-  console.log('form values: ', this.languageForm.value);
+      console.log('form values: ', this.languageForm.value);
+    }
   }
-}
 
   private createForm() {
     this.languageForm = this.formBuilder.group({
-      name: ['', Validators.required]     
+      name: ['', Validators.required],
     });
   }
-
 }

@@ -8,9 +8,8 @@ describe('AddDirectorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AddDirectorComponent ]
-    })
-    .compileComponents();
+      declarations: [AddDirectorComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

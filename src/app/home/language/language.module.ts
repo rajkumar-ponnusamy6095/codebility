@@ -7,8 +7,6 @@ import { LanguageComponent } from './language.component';
 import { AddLanguageComponent } from './add-language/add-language.component';
 import { LanguageRoutingModule } from './language-routing.module';
 
-
-
 @NgModule({
   declarations: [LanguageComponent, AddLanguageComponent],
   imports: [
@@ -17,7 +15,7 @@ import { LanguageRoutingModule } from './language-routing.module';
     FlexLayoutModule,
     FormsModule,
     ReactiveFormsModule,
-    LanguageRoutingModule
-  ]
+    LanguageRoutingModule,
+  ],
 })
-export class LanguageModule { }
+export class LanguageModule {}

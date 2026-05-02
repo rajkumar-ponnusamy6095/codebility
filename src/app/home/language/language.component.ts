@@ -22,15 +22,15 @@ export class PageParams {
 @Component({
   selector: 'app-language',
   templateUrl: './language.component.html',
-  styleUrls: ['./language.component.scss']
+  styleUrls: ['./language.component.scss'],
 })
 export class LanguageComponent implements OnInit {
-
   pageParams: Partial<PageParams> = {
     page: 1,
     limit: 5,
   };
-  @ViewChild('languageSearchInput', { static: true }) languageSearchInput: ElementRef;
+  @ViewChild('languageSearchInput', { static: true })
+  languageSearchInput: ElementRef;
   languagesList: any[] = [];
   displayedColumns: string[] = ['name', 'action'];
   totalLength: number = 50;
@@ -93,7 +93,7 @@ export class LanguageComponent implements OnInit {
       .open(AddLanguageComponent, {
         data: {
           action: 'EDIT',
-          info: info
+          info: info,
         },
         maxWidth: '400px',
         width: '80vw',
@@ -117,7 +117,7 @@ export class LanguageComponent implements OnInit {
     let dialogRef = this.dialog
       .open(AddLanguageComponent, {
         data: {
-          action: 'ADD'
+          action: 'ADD',
         },
         maxWidth: '400px',
         width: '80vw',
@@ -129,5 +129,4 @@ export class LanguageComponent implements OnInit {
         this.getLanguagesList();
       });
   }
-
 }

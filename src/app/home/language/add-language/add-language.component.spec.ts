@@ -8,9 +8,8 @@ describe('AddLanguageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AddLanguageComponent ]
-    })
-    .compileComponents();
+      declarations: [AddLanguageComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
